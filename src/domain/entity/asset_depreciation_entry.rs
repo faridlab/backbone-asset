@@ -192,6 +192,12 @@ impl super::Entity for AssetDepreciationEntry {
 }
 
 impl backbone_core::PersistentEntity for AssetDepreciationEntry {
+    fn references() -> &'static [backbone_core::Reference] {
+        const REFERENCES: &[backbone_core::Reference] = &[
+            backbone_core::Reference::new("asset_id", "asset.assets", "id"),
+        ];
+        REFERENCES
+    }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }

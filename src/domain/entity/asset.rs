@@ -246,6 +246,12 @@ impl super::Entity for Asset {
 }
 
 impl backbone_core::PersistentEntity for Asset {
+    fn references() -> &'static [backbone_core::Reference] {
+        const REFERENCES: &[backbone_core::Reference] = &[
+            backbone_core::Reference::new("asset_category_id", "asset.asset_categories", "id"),
+        ];
+        REFERENCES
+    }
     fn entity_id(&self) -> String {
         self.id.to_string()
     }

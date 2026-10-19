@@ -45,23 +45,28 @@ pub struct CreateAssetDto {
     pub branch_id: Option<Uuid>,
     #[serde(alias = "gross_purchase_amount")]
     pub gross_purchase_amount: Decimal,
-    #[serde(alias = "salvage_value")]
+    #[serde(default, alias = "salvage_value")]
     pub salvage_value: Decimal,
     #[cfg_attr(feature = "openapi", schema(example = 42))]
     #[serde(alias = "useful_life_months")]
     pub useful_life_months: i32,
-    #[serde(alias = "opening_accumulated_depreciation")]
+    #[serde(default, alias = "opening_accumulated_depreciation")]
     pub opening_accumulated_depreciation: Decimal,
     #[cfg_attr(feature = "openapi", schema(example = "2024-01-01T00:00:00Z"))]
     #[serde(alias = "purchase_date")]
     pub purchase_date: DateTime<Utc>,
     #[serde(default, skip_serializing_if = "Option::is_none", alias = "available_for_use_date")]
     pub available_for_use_date: Option<DateTime<Utc>>,
-    #[serde(alias = "accumulated_depreciation")]
+    #[serde(default, alias = "accumulated_depreciation")]
     pub accumulated_depreciation: Decimal,
-    #[serde(alias = "net_book_value")]
+    #[serde(default, alias = "net_book_value")]
     pub net_book_value: Decimal,
+    #[serde(default = "default_create_asset_status")]
     pub status: AssetStatus,
+}
+
+fn default_create_asset_status() -> AssetStatus {
+    AssetStatus::Draft
 }
 
 // =============================================================================
@@ -131,10 +136,10 @@ pub struct PatchAssetDto {
     #[cfg_attr(feature = "openapi", schema(example = "example"))]
     #[serde(skip_serializing_if = "Option::is_none", alias = "asset_code")]
     pub asset_code: Option<String>,
-    #[serde(skip_serializing_if = "Option::is_none", alias = "item_id")]
-    pub item_id: Option<Uuid>,
-    #[serde(skip_serializing_if = "Option::is_none", alias = "branch_id")]
-    pub branch_id: Option<Uuid>,
+    #[serde(default, deserialize_with = "crate::presentation::dto::double_option", alias = "item_id")]
+    pub item_id: Option<Option<Uuid>>,
+    #[serde(default, deserialize_with = "crate::presentation::dto::double_option", alias = "branch_id")]
+    pub branch_id: Option<Option<Uuid>>,
     #[serde(skip_serializing_if = "Option::is_none", alias = "gross_purchase_amount")]
     pub gross_purchase_amount: Option<Decimal>,
     #[serde(skip_serializing_if = "Option::is_none", alias = "salvage_value")]
@@ -147,8 +152,8 @@ pub struct PatchAssetDto {
     #[cfg_attr(feature = "openapi", schema(example = "2024-01-01T00:00:00Z"))]
     #[serde(skip_serializing_if = "Option::is_none", alias = "purchase_date")]
     pub purchase_date: Option<DateTime<Utc>>,
-    #[serde(skip_serializing_if = "Option::is_none", alias = "available_for_use_date")]
-    pub available_for_use_date: Option<DateTime<Utc>>,
+    #[serde(default, deserialize_with = "crate::presentation::dto::double_option", alias = "available_for_use_date")]
+    pub available_for_use_date: Option<Option<DateTime<Utc>>>,
     #[serde(skip_serializing_if = "Option::is_none", alias = "accumulated_depreciation")]
     pub accumulated_depreciation: Option<Decimal>,
     #[serde(skip_serializing_if = "Option::is_none", alias = "net_book_value")]
@@ -371,12 +376,4 @@ impl backbone_core::ApplyUpdateDto<UpdateAssetDto> for Asset {
         Ok(self)
     }
 }
-
-// =============================================================================
-// Custom DTOs
-// =============================================================================
-
-// Add custom DTOs specific to Asset here.
-// This section will be preserved during regeneration.
-// >>> END CUSTOM DTOs
 

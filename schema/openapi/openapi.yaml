@@ -1178,14 +1178,11 @@ components:
       type: object
       required:
         - category_name
-        - depreciation_method
         - useful_life_months
         - fixed_asset_account_id
         - accumulated_depreciation_account_id
         - depreciation_expense_account_id
         - disposal_gain_loss_account_id
-        - status
-        - metadata
       properties:
         category_name:
           type: string
@@ -1209,8 +1206,6 @@ components:
           format: uuid
         status:
           type: string
-        metadata:
-          type: object
 
     UpdateAssetCategoryRequest:
       type: object
@@ -1223,7 +1218,6 @@ components:
         - depreciation_expense_account_id
         - disposal_gain_loss_account_id
         - status
-        - metadata
       properties:
         category_name:
           type: string
@@ -1247,8 +1241,6 @@ components:
           format: uuid
         status:
           type: string
-        metadata:
-          type: object
 
     PatchAssetCategoryRequest:
       type: object
@@ -1275,8 +1267,6 @@ components:
           format: uuid
         status:
           type: string
-        metadata:
-          type: object
 
     AssetCategoryList:
       type: object
@@ -1370,14 +1360,8 @@ components:
         - asset_name
         - asset_code
         - gross_purchase_amount
-        - salvage_value
         - useful_life_months
-        - opening_accumulated_depreciation
         - purchase_date
-        - accumulated_depreciation
-        - net_book_value
-        - status
-        - metadata
       properties:
         asset_category_id:
           type: string
@@ -1418,8 +1402,6 @@ components:
           type: string
         status:
           type: string
-        metadata:
-          type: object
 
     UpdateAssetRequest:
       type: object
@@ -1435,7 +1417,6 @@ components:
         - accumulated_depreciation
         - net_book_value
         - status
-        - metadata
       properties:
         asset_category_id:
           type: string
@@ -1476,8 +1457,6 @@ components:
           type: string
         status:
           type: string
-        metadata:
-          type: object
 
     PatchAssetRequest:
       type: object
@@ -1521,8 +1500,6 @@ components:
           type: string
         status:
           type: string
-        metadata:
-          type: object
 
     AssetList:
       type: object
@@ -1592,8 +1569,6 @@ components:
         - schedule_date
         - depreciation_amount
         - accumulated_after
-        - posted
-        - metadata
       properties:
         asset_id:
           type: string
@@ -1614,8 +1589,6 @@ components:
           nullable: true
           type: string
           format: date-time
-        metadata:
-          type: object
 
     UpdateAssetDepreciationEntryRequest:
       type: object
@@ -1626,7 +1599,6 @@ components:
         - depreciation_amount
         - accumulated_after
         - posted
-        - metadata
       properties:
         asset_id:
           type: string
@@ -1647,8 +1619,6 @@ components:
           nullable: true
           type: string
           format: date-time
-        metadata:
-          type: object
 
     PatchAssetDepreciationEntryRequest:
       type: object
@@ -1672,8 +1642,6 @@ components:
           nullable: true
           type: string
           format: date-time
-        metadata:
-          type: object
 
     AssetDepreciationEntryList:
       type: object

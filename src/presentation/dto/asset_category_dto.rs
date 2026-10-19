@@ -33,7 +33,7 @@ pub struct CreateAssetCategoryDto {
     #[cfg_attr(feature = "openapi", schema(example = "example"))]
     #[serde(alias = "category_name")]
     pub category_name: String,
-    #[serde(alias = "depreciation_method")]
+    #[serde(default = "default_create_asset_category_depreciation_method", alias = "depreciation_method")]
     pub depreciation_method: DepreciationMethod,
     #[cfg_attr(feature = "openapi", schema(example = 42))]
     #[serde(alias = "useful_life_months")]
@@ -50,7 +50,16 @@ pub struct CreateAssetCategoryDto {
     #[cfg_attr(feature = "openapi", schema(example = "550e8400-e29b-41d4-a716-446655440000"))]
     #[serde(alias = "disposal_gain_loss_account_id")]
     pub disposal_gain_loss_account_id: Uuid,
+    #[serde(default = "default_create_asset_category_status")]
     pub status: AssetCategoryStatus,
+}
+
+fn default_create_asset_category_depreciation_method() -> DepreciationMethod {
+    DepreciationMethod::StraightLine
+}
+
+fn default_create_asset_category_status() -> AssetCategoryStatus {
+    AssetCategoryStatus::Active
 }
 
 // =============================================================================
@@ -309,12 +318,4 @@ impl backbone_core::ApplyUpdateDto<UpdateAssetCategoryDto> for AssetCategory {
         Ok(self)
     }
 }
-
-// =============================================================================
-// Custom DTOs
-// =============================================================================
-
-// Add custom DTOs specific to AssetCategory here.
-// This section will be preserved during regeneration.
-// >>> END CUSTOM DTOs
 

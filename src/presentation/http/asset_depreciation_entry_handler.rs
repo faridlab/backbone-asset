@@ -82,6 +82,13 @@ impl axum::response::IntoResponse for AssetDepreciationEntryError {
 // Route Configuration
 // =============================================================================
 
+/// The permissions this entity's generic routes require: `asset_depreciation_entry:<action>` for `read`, `create`,
+/// `update`, `delete`, `restore` and `purge`, with any rename the schema's `requires:` declares.
+pub fn asset_depreciation_entry_permissions() -> backbone_core::http::CrudPermissions {
+    backbone_core::http::CrudPermissions::new("asset_depreciation_entry")
+        .in_module("assets")
+}
+
 /// Create Axum router with all 16 Backbone endpoints for AssetDepreciationEntry.
 ///
 /// # Routes
@@ -111,21 +118,23 @@ impl axum::response::IntoResponse for AssetDepreciationEntryError {
 /// let router = create_asset_depreciation_entry_routes(service);
 /// ```
 pub fn create_asset_depreciation_entry_routes(service: Arc<AssetDepreciationEntryService>) -> Router {
-    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::routes(
+    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::routes_guarded(
         service,
         "/asset_depreciation_entries",
+        asset_depreciation_entry_permissions(),
     )
 }
 
 /// Create Axum router with only the read (GET) endpoints for AssetDepreciationEntry.
 ///
-/// Safe for public, unauthenticated exposure (e.g., reference data).
+/// Each route requires the entity's `read` permission, so it needs an authenticated caller.
 /// Mutations must be served separately via `create_asset_depreciation_entry_write_routes`,
 /// typically wrapped in an auth middleware layer.
 pub fn create_asset_depreciation_entry_read_routes(service: Arc<AssetDepreciationEntryService>) -> Router {
-    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::read_routes(
+    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::read_routes_guarded(
         service,
         "/asset_depreciation_entries",
+        asset_depreciation_entry_permissions(),
     )
 }
 
@@ -141,9 +150,10 @@ pub fn create_asset_depreciation_entry_read_routes(service: Arc<AssetDepreciatio
 /// service (e.g. a command router over its domain engine), serve THAT instead
 /// for any mutation that must respect domain rules.
 pub fn create_asset_depreciation_entry_write_routes(service: Arc<AssetDepreciationEntryService>) -> Router {
-    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::write_routes(
+    BackboneCrudHandler::<AssetDepreciationEntryService, AssetDepreciationEntry, CreateAssetDepreciationEntryDto, UpdateAssetDepreciationEntryDto, AssetDepreciationEntryResponseDto>::write_routes_guarded(
         service,
         "/asset_depreciation_entries",
+        asset_depreciation_entry_permissions(),
     )
 }
 

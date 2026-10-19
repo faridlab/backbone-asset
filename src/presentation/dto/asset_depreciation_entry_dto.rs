@@ -43,6 +43,7 @@ pub struct CreateAssetDepreciationEntryDto {
     #[serde(alias = "accumulated_after")]
     pub accumulated_after: Decimal,
     #[cfg_attr(feature = "openapi", schema(example = true))]
+    #[serde(default)]
     pub posted: bool,
     #[serde(default, skip_serializing_if = "Option::is_none", alias = "posted_at")]
     pub posted_at: Option<DateTime<Utc>>,
@@ -107,8 +108,8 @@ pub struct PatchAssetDepreciationEntryDto {
     #[cfg_attr(feature = "openapi", schema(example = true))]
     #[serde(skip_serializing_if = "Option::is_none")]
     pub posted: Option<bool>,
-    #[serde(skip_serializing_if = "Option::is_none", alias = "posted_at")]
-    pub posted_at: Option<DateTime<Utc>>,
+    #[serde(default, deserialize_with = "crate::presentation::dto::double_option", alias = "posted_at")]
+    pub posted_at: Option<Option<DateTime<Utc>>>,
 }
 
 impl PatchAssetDepreciationEntryDto {
@@ -289,12 +290,4 @@ impl backbone_core::ApplyUpdateDto<UpdateAssetDepreciationEntryDto> for AssetDep
         Ok(self)
     }
 }
-
-// =============================================================================
-// Custom DTOs
-// =============================================================================
-
-// Add custom DTOs specific to AssetDepreciationEntry here.
-// This section will be preserved during regeneration.
-// >>> END CUSTOM DTOs
 
